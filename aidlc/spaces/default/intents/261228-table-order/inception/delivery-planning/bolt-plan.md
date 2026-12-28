@@ -43,7 +43,7 @@
 
 1. 지금까지의 설계 문서(`docs/table-order-design`)를 먼저 풀 리퀘스트로 `main`에 합친다.
 2. Bolt마다 `main`에서 새 브랜치를 만들고, 단계가 승인될 때마다 커밋한다.
-3. Bolt를 승인하면 풀 리퀘스트로 `main`에 합치고, 그다음 Bolt를 시작한다(`delivery-planning-questions.md` Q1).
+3. 사용자가 Bolt를 승인하면 AI가 풀 리퀘스트로 `main`에 합치고, 그다음 Bolt를 시작한다(`delivery-planning-questions.md` Q1).
 4. 합칠 때는 merge commit을 써서 단계별 커밋을 남긴다(Q2).
 5. 마지막 전체 확인(Build and Test)은 `feat/u3-order-status`에서 하고, 끝난 뒤 합친다.
 
