@@ -17,6 +17,8 @@
 <!-- A project that merges into another branch than team.md names says so on its own line, read before team.md's: -->
 <!-- - **Integration branch**: develop -->
 
+- 풀 리퀘스트는 사용자가 결과를 승인하면 AI가 직접 merge commit으로 `main`에 합친다. (learned 2026-12-28) <!-- cid:261228-table-order:delivery-planning:b6f659cb4670cbe392e431906d31cd68a9a8b763dcce11d90cd7cdc72fb44d67 -->
+
 ## Walking Skeleton
 
 <!-- Project-specific specialisation. Example: -->
