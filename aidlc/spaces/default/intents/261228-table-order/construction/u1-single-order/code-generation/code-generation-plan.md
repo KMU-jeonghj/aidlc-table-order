@@ -38,52 +38,52 @@
 
 ### Step 1. 기본 구성
 
-- [ ] `package.json`과 `bun.lock`. 실행: `express`, `react`, `react-dom`. 개발: `vite`, `@vitejs/plugin-react`, `typescript`(6.0.x. 7은 `typescript-eslint`가 아직 지원하지 않는다), `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `prettier`, `@types/bun`, `@types/express`, `@types/react`, `@types/react-dom`
-- [ ] `tsconfig.json`(strict), `vite.config.ts`(`/api`를 서버로 넘김), `eslint.config.js`, `.prettierrc`, `.prettierignore`, `index.html`. ESLint와 Prettier는 `aidlc`, `.claude`, `dist`, `data`를 보지 않는다
-- [ ] `.gitignore`의 AI-DLC 구역 아래에 `node_modules/`, `dist/`, `data/`를 더한다. 원래 있던 파일이지만, 더하지 않으면 설치한 라이브러리와 저장된 주문이 커밋된다
+- [x] `package.json`과 `bun.lock`. 실행: `express`, `react`, `react-dom`. 개발: `vite`, `@vitejs/plugin-react`, `typescript`(6.0.x. 7은 `typescript-eslint`가 아직 지원하지 않는다), `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `prettier`, `@types/bun`, `@types/express`, `@types/react`, `@types/react-dom`
+- [x] `tsconfig.json`(strict), `vite.config.ts`(`/api`를 서버로 넘김), `eslint.config.js`, `.prettierrc`, `.prettierignore`, `index.html`. ESLint와 Prettier는 `aidlc`, `.claude`, `dist`, `data`를 보지 않는다
+- [x] `.gitignore`의 AI-DLC 구역 아래에 `node_modules/`, `dist/`, `data/`를 더한다. 원래 있던 파일이지만, 더하지 않으면 설치한 라이브러리와 저장된 주문이 커밋된다
 
 ### Step 2. 테스트 실행 준비
 
-- [ ] `bunfig.toml`(테스트 위치 `tests`), 테스트마다 새 메모리 저장소를 만드는 도우미 `tests/u1-single-order/test-database.ts`
+- [x] `bunfig.toml`(테스트 위치 `tests`), 테스트마다 새 메모리 저장소를 만드는 도우미 `tests/u1-single-order/test-database.ts`
 
 ### Step 3. 저장소 — FR1.1, FR4.1
 
-- [ ] `src/shared/types.ts`: `contract-summary.md`의 `MenuItem`, `NewOrder`, `Order`, `OrderStatus`
-- [ ] `src/server/database.ts`: 저장소를 열고 테이블이 없으면 만든다. 이름은 `entities.md`의 데이터에 맞춘다
+- [x] `src/shared/types.ts`: `contract-summary.md`의 `MenuItem`, `NewOrder`, `Order`, `OrderStatus`
+- [x] `src/server/database.ts`: 저장소를 열고 테이블이 없으면 만든다. 이름은 `entities.md`의 데이터에 맞춘다
   - `menu_items`: `id`, `name`, `price` (FR1.1, FR1.2)
   - `orders`: `id`, `table_number`, `total_price`, `status`(세 값만 허용), `ordered_at` (FR4.1, FR4.2)
   - `order_items`: `order_id`, `menu_item_id`, `quantity`. 앞의 두 열을 합쳐 키로 쓴다 (FR4.1, ADR-004)
 
 ### Step 4. 메뉴 — FR1.1, FR1.2 (BR1.1, BR1.2)
 
-- [ ] `src/server/menu-catalog.ts`: 초기 메뉴 넣기, 전체 목록
-- [ ] `tests/u1-single-order/menu-catalog.test.ts` 2개: 처음에 5개가 들어가고 이름과 가격이 맞다 / 다시 시작해도 늘지 않는다
+- [x] `src/server/menu-catalog.ts`: 초기 메뉴 넣기, 전체 목록
+- [x] `tests/u1-single-order/menu-catalog.test.ts` 2개: 처음에 5개가 들어가고 이름과 가격이 맞다 / 다시 시작해도 늘지 않는다
 
 ### Step 5. 주문 규칙과 저장 — FR2.3, FR4.1~FR4.4, FR5.1, FR5.3 (BR2.3, BR4.x, BR5.1, BR5.2)
 
-- [ ] `src/server/order-management.ts`: 요청 확인, 총액 계산, 주문과 항목 함께 저장, 최신순 목록
-- [ ] `tests/u1-single-order/order-management.test.ts` 4개: 보낸 총액을 무시하고 서버가 계산해 `접수`로 저장 / 잘못된 요청을 종류별로 모두 거절하고 저장하지 않음 / 저장 도중 실패하면 주문도 남지 않음 / 목록이 최신순이고 시각이 같으면 번호가 큰 것부터
+- [x] `src/server/order-management.ts`: 요청 확인, 총액 계산, 주문과 항목 함께 저장, 최신순 목록
+- [x] `tests/u1-single-order/order-management.test.ts` 4개: 보낸 총액을 무시하고 서버가 계산해 `접수`로 저장 / 잘못된 요청을 종류별로 모두 거절하고 저장하지 않음 / 저장 도중 실패하면 주문도 남지 않음 / 목록이 최신순이고 시각이 같으면 번호가 큰 것부터
 
 ### Step 6. API — C1, C2, C3
 
-- [ ] `src/server/app.ts`: `GET /api/menus`, `POST /api/orders`, `GET /api/orders`. 거절은 400, 서버 문제는 500과 `{ message }`로 답하고 서버 문제는 콘솔에 남긴다. 없는 API 주소는 404
-- [ ] `src/server/index.ts`: 저장소 열기, 초기 메뉴, 서버 시작. 실패하면 이유를 남기고 끝낸다. 빌드된 화면이 있으면 함께 보여준다
-- [ ] `tests/u1-single-order/api.test.ts` 4개: 메뉴 목록 / 주문하면 201이고 주문 목록에 보임 / JSON이 아니거나 잘못된 요청은 400 / 저장소가 고장 나면 500과 메시지
+- [x] `src/server/app.ts`: `GET /api/menus`, `POST /api/orders`, `GET /api/orders`. 거절은 400, 서버 문제는 500과 `{ message }`로 답하고 서버 문제는 콘솔에 남긴다. 없는 API 주소는 404
+- [x] `src/server/index.ts`: 저장소 열기, 초기 메뉴, 서버 시작. 실패하면 이유를 남기고 끝낸다. 빌드된 화면이 있으면 함께 보여준다
+- [x] `tests/u1-single-order/api.test.ts` 4개: 메뉴 목록 / 주문하면 201이고 주문 목록에 보임 / JSON이 아니거나 잘못된 요청은 400 / 저장소가 고장 나면 500과 메시지
 
 ### Step 7. 손님 화면 — FR1.2, FR2.1, FR2.2, FR3.1, FR3.2 (BR2.1, BR2.2, BR3.x)
 
-- [ ] `src/client/`: `main.tsx`, `App.tsx`, `routes.ts`(주소로 화면과 테이블 번호 정하기), `api.ts`, `format.ts`, `styles.css`, `CustomerPage.tsx`, `MenuList.tsx`, `MenuCard.tsx`, `NotFoundPage.tsx`. 버튼에는 `data-testid`를 붙인다
-- [ ] `tests/u1-single-order/customer-page.test.tsx` 2개: 올바른 주소와 잘못된 주소를 구분하고, 잘못된 번호면 안내 문구만 있고 주문 버튼이 없음 / 바로 주문이 테이블 번호와 메뉴 1개를 보내고 성공과 실패 문구를 돌려줌
+- [x] `src/client/`: `main.tsx`, `App.tsx`, `routes.ts`(주소로 화면과 테이블 번호 정하기), `api.ts`, `format.ts`, `styles.css`, `CustomerPage.tsx`, `MenuList.tsx`, `MenuCard.tsx`, `NotFoundPage.tsx`. 버튼에는 `data-testid`를 붙인다
+- [x] `tests/u1-single-order/customer-page.test.tsx` 2개: 올바른 주소와 잘못된 주소를 구분하고, 잘못된 번호면 안내 문구만 있고 주문 버튼이 없음 / 바로 주문이 테이블 번호와 메뉴 1개를 보내고 성공과 실패 문구를 돌려줌
 
 ### Step 8. 관리자 화면 — FR5.1, FR5.2 (BR5.1, BR5.3)
 
-- [ ] `src/client/AdminPage.tsx`, `OrderList.tsx`, `OrderCard.tsx`
-- [ ] `tests/u1-single-order/admin-page.test.tsx` 1개: 주문의 테이블 번호, 메뉴와 수량, 총액, 상태, 시각이 보이고 주문이 없으면 안내 문구가 보임
+- [x] `src/client/AdminPage.tsx`, `OrderList.tsx`, `OrderCard.tsx`
+- [x] `tests/u1-single-order/admin-page.test.tsx` 1개: 주문의 테이블 번호, 메뉴와 수량, 총액, 상태, 시각이 보이고 주문이 없으면 안내 문구가 보임
 
 ### Step 9. 처음부터 끝까지 확인 — FR1~FR5
 
-- [ ] `tests/e2e/single-order.test.ts` 1개: 빌드된 앱을 임시 저장 파일로 실제로 켜서 `/table/3` 화면이 열리고, 주문이 관리자 목록에 보이고, 서버를 껐다 켜도 주문이 남고 메뉴가 늘지 않는지 확인한다. 끝나면 켠 서버와 임시 파일을 정리한다
-- [ ] `package.json`의 `verify` 명령으로 전체 확인을 한 번에 실행한다
+- [x] `tests/e2e/single-order.test.ts` 1개: 빌드된 앱을 임시 저장 파일로 실제로 켜서 `/table/3` 화면이 열리고, 주문이 관리자 목록에 보이고, 서버를 껐다 켜도 주문이 남고 메뉴가 늘지 않는지 확인한다. 끝나면 켠 서버와 임시 파일을 정리한다
+- [x] `package.json`의 `verify` 명령으로 전체 확인을 한 번에 실행한다
 
 버튼을 직접 누르는 확인은 자동 테스트에 넣지 않는다. 만든 뒤 브라우저에서 `/table/3`과 `/admin`을 열어 확인한다.
 

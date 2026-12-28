@@ -1,0 +1,176 @@
+:root {
+  --color-background: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-border: #dedbd3;
+  --color-text: #24211c;
+  --color-text-muted: #625c52;
+  --color-accent: #a63c12;
+  --color-accent-hover: #86300e;
+  --color-success-background: #e3f2e6;
+  --color-success-text: #1c5a2a;
+  --color-failed-background: #fbe5e3;
+  --color-failed-text: #8d1f17;
+
+  font-family: system-ui, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.page-title {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.notice {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.card-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+.button {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--color-accent);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-accent-hover);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* 손님 화면 */
+
+/* 메뉴를 아래로 내려도 주문 결과가 보이게 위에 붙여 둔다. 문구가 없을 때도 자리를 지킨다. */
+.order-result {
+  position: sticky;
+  top: 0.5rem;
+  min-height: 3rem;
+  margin-bottom: 0.75rem;
+}
+
+/* 비어 있을 때는 그 밑에 온 주문 버튼을 누를 수 있게 한다. */
+.order-result:empty {
+  pointer-events: none;
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--color-success-text);
+  background: var(--color-success-background);
+}
+
+.message-failed {
+  color: var(--color-failed-text);
+  background: var(--color-failed-background);
+}
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-card-name {
+  font-size: 1.125rem;
+}
+
+.menu-card-price {
+  color: var(--color-text-muted);
+}
+
+/* 관리자 화면 */
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.order-card-table {
+  font-size: 1.125rem;
+}
+
+.order-card-status {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid currentcolor;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.order-card-items {
+  margin: 0.5rem 0;
+}
+
+.order-card-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.order-card-time {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.order-card-total {
+  font-weight: 700;
+}

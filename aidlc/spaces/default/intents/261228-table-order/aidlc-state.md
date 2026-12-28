@@ -52,6 +52,11 @@
 
 
 
+
+
+
+- **Construction Verification Command**: bun run verify
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -112,7 +117,7 @@
 - **Current Stage**: functional-design
 - **Next Stage**: code-generation
 - **Status**: Running
-- **Last Updated**: 2026-12-28T07:32:06Z
+- **Last Updated**: 2026-12-28T08:33:23Z
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning
